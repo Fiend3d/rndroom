@@ -3,7 +3,7 @@
 
 ## Raspberry Pi
 
-SSH: rndroom.local
+SSH: rndroom
 
 Login: pi
 
