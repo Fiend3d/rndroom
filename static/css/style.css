@@ -1,0 +1,12 @@
+/*.gauges { background-color: #4D9ACC } */
+
+.show {
+  display: block !important;
+}
+.hidden {
+  display: none !important;
+  visibility: hidden !important;
+}
+.invisible {
+  visibility: hidden;
+}
