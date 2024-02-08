@@ -6,4 +6,5 @@
 SSH: rndroom.local
 
 Login: pi
+
 Password: borg
