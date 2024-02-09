@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
-    <title>RnD комната (версия 0.2)</title>
+    <title>RnD комната (версия 0.3)</title>
   </head>
   <body>
 
@@ -40,8 +40,10 @@
     </div>
     <div class="row">
       <div class="col">
-
-        <div class="gauges" align="center" >
+        <div class="teapot-stream" align="center">
+          <img src="{{ url_for('video_feed') }}" width="50%" >
+        </div>
+        <div class="teapot-data" align="center">
           <div id="teapot_temp">Чайник {{ teapot_state|safe }}. Температура {{ teapot_temperature }}°C.</div>
 
           <div class="buttons" align="center">

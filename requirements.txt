@@ -1,0 +1,4 @@
+flask
+flask-socketio
+bleak
+opencv-python
