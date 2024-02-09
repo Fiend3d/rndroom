@@ -5,6 +5,7 @@ import time
 import sys
 from flask import Flask, jsonify
 import threading
+import socket
 
 
 teapot_connected = False
@@ -180,4 +181,5 @@ def teapot_turn_off_microservice():
     return jsonify(message)
 
 if __name__ == "__main__":
-    app.run(port=5001)
+    #app.run(port=5001)
+    app.run(host=socket.gethostname(), port=5001)

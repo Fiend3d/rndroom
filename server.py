@@ -44,7 +44,8 @@ def loop_in_thread():
     while True:
         time.sleep(5)
         try:
-            response = requests.get("http://127.0.0.1:5001/teapot_connected")
+            # response = requests.get("http://127.0.0.1:5001/teapot_connected")
+            response = requests.get("http://%s:5001/teapot_connected" % socket.gethostname())
             teapot_connected = response.json().get("connected")
             teapot_temperature = response.json().get("temperature")
             teapot_state = response.json().get("state")
