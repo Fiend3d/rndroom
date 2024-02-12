@@ -2,3 +2,4 @@ flask
 flask-socketio
 bleak
 opencv-python
+adafruit-circuitpython-dht
