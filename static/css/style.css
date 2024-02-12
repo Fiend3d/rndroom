@@ -1,4 +1,14 @@
-/*.gauges { background-color: #4D9ACC } */
+body { 
+  padding-top: 70px; 
+}
+
+.header {
+  top: 0;
+}
+
+.Item {
+  padding-top: 20px; 
+}
 
 .show {
   display: block !important;

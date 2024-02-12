@@ -6,6 +6,7 @@ import sys
 from flask import Flask, jsonify
 import threading
 import socket
+import platform
 
 
 teapot_connected = False
@@ -182,4 +183,7 @@ def teapot_turn_off_microservice():
 
 if __name__ == "__main__":
     #app.run(port=5001)
-    app.run(host=socket.gethostname(), port=5001)
+    if platform.system() == "Windows":
+        app.run(host=socket.gethostname(), port=5001)
+    else:
+        app.run(host="10.0.8.107", port=5001)
