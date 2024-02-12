@@ -9,6 +9,9 @@ import platform
 import cv2
 
 
+rndroom_version="0.4.2"
+
+
 def gen_frames():  # generate frame by frame from camera
     camera = cv2.VideoCapture(0)
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, 320)
@@ -79,7 +82,7 @@ def index():
         teapot_state="<b style='color:red;'>включён</b>" if teapot_state else "<b style='color:green;'>выключен</b>", 
         teapot_temperature=teapot_temperature,
         room_temperature=room_temp, room_humidity=room_hum,
-        rndroom_version="0.4.1")
+        rndroom_version=rndroom_version)
 
 
 @socketio.on('connect')
