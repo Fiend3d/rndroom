@@ -9,7 +9,14 @@ import platform
 import cv2
 
 
-rndroom_version="0.4.2"
+rndroom_version="0.4.3"
+
+if platform.system() == "Windows":
+    teapot_address = "http://%s:5001" % socket.gethostname()
+else:
+    teapot_address = "http://fiend:5001"
+
+sensors_address = "http://localhost:5002"
 
 camera = cv2.VideoCapture(0)
 camera.set(cv2.CAP_PROP_FRAME_WIDTH, 320)
@@ -56,11 +63,7 @@ def loop_in_thread():
     while True:
         time.sleep(5)
         try:
-            # response = requests.get("http://127.0.0.1:5001/teapot_connected")
-            if platform.system() == "Windows":
-                response = requests.get("http://%s:5001/teapot_connected" % socket.gethostname())
-            else:
-                response = requests.get("http://10.0.8.107:5001/teapot_connected")
+            response = requests.get("%s/teapot_connected" % teapot_address)
             teapot_connected = response.json().get("connected")
             teapot_temperature = response.json().get("temperature")
             teapot_state = response.json().get("state")
@@ -68,7 +71,7 @@ def loop_in_thread():
             teapot_connected = False
         
         try:
-            response = requests.get("http://localhost:5002/sensor_connected")
+            response = requests.get("%s/sensor_connected" % sensors_address)
             room_temp = response.json().get("temperature")
             room_hum = response.json().get("humidity")
         except Exception as e:
@@ -110,16 +113,10 @@ def handle_message(data):
         'room_temp':room_temp,
         'room_hum':room_hum}, to=request.sid)
     elif data == "turn_on":
-        if platform.system() == "Windows":
-            response = requests.get("http://127.0.0.1:5001/teapot_turn_on")
-        else:
-            response = requests.get("http://10.0.8.107:5001/teapot_turn_on")
+        response = requests.get("%s/teapot_turn_on" % teapot_address)
         print(response.json().get("teapot_turn_on"))
     elif data == "turn_off":
-        if platform.system() == "Windows":
-            response = requests.get("http://127.0.0.1:5001/teapot_turn_off")
-        else:
-            response = requests.get("http://10.0.8.107:5001/teapot_turn_off")
+        response = requests.get("%s/teapot_turn_off" % teapot_address)
         print(response.json().get("teapot_turn_off"))
 
 
