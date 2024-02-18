@@ -1,1 +1,1 @@
-authbind --deep python server.py
+authbind --deep python /home/pi/projects/rndroom/server.py
