@@ -11,10 +11,12 @@ import cv2
 
 rndroom_version="0.4.3"
 
-if platform.system() == "Windows":
-    teapot_address = "http://%s:5001" % socket.gethostname()
-else:
-    teapot_address = "http://fiend:5001"
+#if platform.system() == "Windows":
+#    teapot_address = "http://%s:5001" % socket.gethostname()
+#else:
+#    teapot_address = "http://fiend:5001"
+
+teapot_address = "http://10.0.8.107:5001"
 
 sensors_address = "http://localhost:5002"
 
