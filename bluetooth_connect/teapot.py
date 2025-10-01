@@ -186,4 +186,4 @@ if __name__ == "__main__":
     if platform.system() == "Windows":
         app.run(host=socket.gethostname(), port=5001)
     else:
-        app.run(host="10.0.8.107", port=5001)
+        app.run(host="10.0.5.252", port=5001)

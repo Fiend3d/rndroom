@@ -3,3 +3,5 @@ flask-socketio
 bleak
 opencv-python
 adafruit-circuitpython-dht
+requests
+board

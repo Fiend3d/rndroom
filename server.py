@@ -16,7 +16,7 @@ rndroom_version="0.4.3"
 #else:
 #    teapot_address = "http://fiend:5001"
 
-teapot_address = "http://10.0.8.107:5001"
+teapot_address = "http://10.0.5.252:5001"
 
 sensors_address = "http://localhost:5002"
 
@@ -55,6 +55,7 @@ room_hum = 50.0
 
 
 def loop_in_thread():
+    # print("loop_in_thread") 
     global teapot_connected
     global teapot_temperature
     global teapot_state
@@ -130,4 +131,4 @@ def video_feed():
 if platform.system() == "Windows":
     socketio.run(app, host=socket.gethostname(), port=5000)
 else:
-    socketio.run(app, host="10.0.8.107", port=80)
+    socketio.run(app, host="10.0.5.252", port=5000)
